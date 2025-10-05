@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Emergency Alert System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__logo">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h1 class="header__title">Campus Emergency Alert System</h1>
+                </div>
+                <div class="header__actions">
+                    <button class="btn btn--outline btn--sm" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#dashboard" class="nav__link nav__link--active">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#send-alert" class="nav__link">
+                            <i class="fas fa-exclamation-triangle"></i> Send Alert
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#user-management" class="nav__link">
+                            <i class="fas fa-users"></i> User Management
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#reports" class="nav__link">
+                            <i class="fas fa-chart-bar"></i> Reports
+                        </a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#settings" class="nav__link">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">System Dashboard</h2>
+                    <div class="timestamp" id="lastUpdated">Last updated: <span id="timestampValue">--</span></div>
+                </div>
+
+                <!-- Status Cards -->
+                <div class="status-grid">
+                    <div class="status-card">
+                        <div class="status-card__icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="status-card__content">
+                            <h3 class="status-card__title">Total Active Users</h3>
+                            <div class="status-card__value">5,247</div>
+                            <div class="status-card__trend status-card__trend--positive">+12%</div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card__icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="status-card__content">
+                            <h3 class="status-card__title">Active Devices</h3>
+                            <div class="status-card__value">4,891</div>
+                            <div class="status-card__trend status-card__trend--positive">+8%</div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card__icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="status-card__content">
+                            <h3 class="status-card__title">Alerts Sent Today</h3>
+                            <div class="status-card__value">3</div>
+                            <div class="status-card__trend status-card__trend--neutral">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card__icon status-card__icon--success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="status-card__content">
+                            <h3 class="status-card__title">System Status</h3>
+                            <div class="status-card__value">Online</div>
+                            <div class="status-card__status status-card__status--online">All systems operational</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert Creation Section -->
+            <section id="send-alert" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">Send Emergency Alert</h2>
+                </div>
+
+                <div class="alert-panel">
+                    <form id="alertForm" class="alert-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="alertType" class="form-label">Alert Type *</label>
+                                <select id="alertType" class="form-control" required>
+                                    <option value="">Select alert type</option>
+                                    <option value="fire">Fire Emergency</option>
+                                    <option value="medical">Medical Emergency</option>
+                                    <option value="security">Security Alert</option>
+                                    <option value="weather">Weather Alert</option>
+                                    <option value="general">General Alert</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="priority" class="form-label">Priority Level *</label>
+                                <select id="priority" class="form-control" required>
+                                    <option value="">Select priority</option>
+                                    <option value="high" data-color="#dc3545">High - Critical</option>
+                                    <option value="medium" data-color="#fd7e14">Medium - Important</option>
+                                    <option value="low" data-color="#28a745">Low - Information</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group form-group--full">
+                                <label for="alertTitle" class="form-label">Alert Title *</label>
+                                <input type="text" id="alertTitle" class="form-control" placeholder="Enter alert title" maxlength="100" required>
+                            </div>
+
+                            <div class="form-group form-group--full">
+                                <label for="alertMessage" class="form-label">Message *</label>
+                                <textarea id="alertMessage" class="form-control form-control--textarea" placeholder="Enter detailed alert message" rows="4" maxlength="500" required></textarea>
+                                <div class="form-help">
+                                    <span id="charCount">0/500 characters</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group form-group--full">
+                                <label class="form-label">Target Audience *</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="audience" value="students" class="checkbox">
+                                        <span class="checkbox-text">Students</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="audience" value="faculty" class="checkbox">
+                                        <span class="checkbox-text">Faculty</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="audience" value="staff" class="checkbox">
+                                        <span class="checkbox-text">Staff</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="audience" value="all" class="checkbox">
+                                        <span class="checkbox-text">All Campus</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group form-group--full">
+                                <button type="submit" class="btn btn--danger btn--large" id="sendAlertBtn">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Send Emergency Alert
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Recent Alerts Table -->
+            <section id="recent-alerts" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">Recent Alerts</h2>
+                </div>
+
+                <div class="table-container">
+                    <table class="alerts-table" id="alertsTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Priority</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Recipients</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10:45 AM</td>
+                                <td>Fire Emergency</td>
+                                <td><span class="priority-badge priority-badge--high">High</span></td>
+                                <td class="message-cell">Fire detected in Building A - Immediate evacuation required</td>
+                                <td><span class="status-badge status-badge--success">Sent</span></td>
+                                <td>1,247</td>
+                            </tr>
+                            <tr>
+                                <td>09:30 AM</td>
+                                <td>Weather Alert</td>
+                                <td><span class="priority-badge priority-badge--medium">Medium</span></td>
+                                <td class="message-cell">Severe thunderstorm warning in effect until 2:00 PM</td>
+                                <td><span class="status-badge status-badge--success">Sent</span></td>
+                                <td>5,247</td>
+                            </tr>
+                            <tr>
+                                <td>08:15 AM</td>
+                                <td>General Alert</td>
+                                <td><span class="priority-badge priority-badge--low">Low</span></td>
+                                <td class="message-cell">Maintenance scheduled for campus network infrastructure</td>
+                                <td><span class="status-badge status-badge--error">Failed</span></td>
+                                <td>0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Notifications Panel -->
+            <section id="notifications" class="section">
+                <div class="section__header">
+                    <h2 class="section__title">System Notifications</h2>
+                </div>
+
+                <div class="notifications-panel" id="notificationsPanel">
+                    <!-- Notifications will be added dynamically -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="confirmModal" class="modal">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Confirm Emergency Alert</h3>
+                <button class="modal__close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal__body">
+                <p>Are you sure you want to send this emergency alert? This action cannot be undone.</p>
+                <div class="modal__details" id="modalDetails"></div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" id="cancelAlert">Cancel</button>
+                <button class="btn btn--danger" id="confirmAlert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Send Alert
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
